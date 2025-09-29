@@ -48,11 +48,11 @@ const ClientManagement: React.FC<ClientManagementProps> = ({
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h2 className="text-white font-allura text-4xl">Gestión de Clientes</h2>
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+        <h2 className="text-white font-allura text-3xl md:text-4xl">Gestión de Clientes</h2>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="bg-forest-green-light text-white px-4 py-2 font-medium hover:bg-forest-green transition-colors"
+          className="bg-forest-green-light text-white px-4 py-2 min-h-[44px] font-medium hover:bg-forest-green transition-colors"
         >
           {showForm ? 'Cancelar' : 'Nuevo Cliente'}
         </button>
@@ -65,53 +65,53 @@ const ClientManagement: React.FC<ClientManagementProps> = ({
           </h3>
           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Nombre
               </label>
               <input
                 type="text"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white placeholder-gray-300"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white placeholder-gray-300 min-h-[44px]"
                 placeholder="Nombre completo"
                 required
               />
             </div>
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Email
               </label>
               <input
                 type="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white placeholder-gray-300"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white placeholder-gray-300 min-h-[44px]"
                 placeholder="email@ejemplo.com"
                 required
               />
             </div>
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Teléfono
               </label>
               <input
                 type="tel"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white placeholder-gray-300"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white placeholder-gray-300 min-h-[44px]"
                 placeholder="+1234567890"
                 required
               />
             </div>
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Total Pagado
               </label>
               <input
                 type="number"
                 value={formData.totalPaid}
                 onChange={(e) => setFormData({ ...formData, totalPaid: Number(e.target.value) })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white placeholder-gray-300"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white placeholder-gray-300 min-h-[44px]"
                 placeholder="0"
                 min="0"
                 step="0.01"
@@ -120,7 +120,7 @@ const ClientManagement: React.FC<ClientManagementProps> = ({
             <div className="md:col-span-2 flex gap-2">
               <button
                 type="submit"
-                className="bg-forest-green-dark text-white px-4 py-2 font-medium hover:bg-forest-green transition-colors"
+                className="bg-forest-green-dark text-white px-4 py-2 min-h-[44px] font-medium hover:bg-forest-green transition-colors"
               >
                 {editingClient ? 'Actualizar' : 'Guardar'}
               </button>
@@ -131,7 +131,7 @@ const ClientManagement: React.FC<ClientManagementProps> = ({
                   setEditingClient(null);
                   setFormData({ name: '', email: '', phone: '', totalPaid: 0 });
                 }}
-                className="bg-forest-green text-white px-4 py-2 font-medium hover:bg-forest-green-dark transition-colors"
+                className="bg-forest-green text-white px-4 py-2 min-h-[44px] font-medium hover:bg-forest-green-dark transition-colors"
               >
                 Cancelar
               </button>
@@ -145,31 +145,31 @@ const ClientManagement: React.FC<ClientManagementProps> = ({
           <table className="w-full">
             <thead className="bg-forest-green-dark">
               <tr>
-                <th className="px-4 py-3 text-left text-white text-sm font-medium">Nombre</th>
-                <th className="px-4 py-3 text-left text-white text-sm font-medium">Email</th>
-                <th className="px-4 py-3 text-left text-white text-sm font-medium">Teléfono</th>
-                <th className="px-4 py-3 text-left text-white text-sm font-medium">Total Pagado</th>
-                <th className="px-4 py-3 text-left text-white text-sm font-medium">Acciones</th>
+                <th className="px-4 py-3 text-left text-white text-base font-medium">Nombre</th>
+                <th className="px-4 py-3 text-left text-white text-base font-medium">Email</th>
+                <th className="px-4 py-3 text-left text-white text-base font-medium">Teléfono</th>
+                <th className="px-4 py-3 text-left text-white text-base font-medium">Total Pagado</th>
+                <th className="px-4 py-3 text-left text-white text-base font-medium">Acciones</th>
               </tr>
             </thead>
             <tbody>
               {clients.map((client, index) => (
                 <tr key={client.id} className={index % 2 === 0 ? 'bg-forest-green-light' : 'bg-forest-green'}>
-                  <td className="px-4 py-3 text-white">{client.name}</td>
-                  <td className="px-4 py-3 text-white">{client.email}</td>
-                  <td className="px-4 py-3 text-white">{client.phone}</td>
-                  <td className="px-4 py-3 text-white font-bold">${client.totalPaid}</td>
+                  <td className="px-4 py-3 text-white text-base">{client.name}</td>
+                  <td className="px-4 py-3 text-white text-base">{client.email}</td>
+                  <td className="px-4 py-3 text-white text-base">{client.phone}</td>
+                  <td className="px-4 py-3 text-white font-bold text-base">${client.totalPaid}</td>
                   <td className="px-4 py-3">
-                    <div className="flex gap-2">
+                    <div className="flex flex-col sm:flex-row gap-2">
                       <button
                         onClick={() => handleEdit(client)}
-                        className="text-white hover:text-gray-100 text-sm"
+                        className="text-white hover:text-gray-100 text-base min-h-[44px] px-2"
                       >
                         Editar
                       </button>
                       <button
                         onClick={() => onDeleteClient(client.id)}
-                        className="text-gray-100 hover:text-white text-sm"
+                        className="text-gray-100 hover:text-white text-base min-h-[44px] px-2"
                       >
                         Eliminar
                       </button>

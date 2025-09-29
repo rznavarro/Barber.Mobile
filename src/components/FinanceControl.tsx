@@ -46,11 +46,11 @@ const FinanceControl: React.FC<FinanceControlProps> = ({
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h2 className="text-white font-allura text-4xl">Control Financiero</h2>
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+        <h2 className="text-white font-allura text-3xl md:text-4xl">Control Financiero</h2>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="bg-forest-green-light text-white px-4 py-2 font-medium hover:bg-forest-green transition-colors"
+          className="bg-forest-green-light text-white px-4 py-2 min-h-[44px] font-medium hover:bg-forest-green transition-colors"
         >
           {showForm ? 'Cancelar' : 'Nueva Transacción'}
         </button>
@@ -59,15 +59,15 @@ const FinanceControl: React.FC<FinanceControlProps> = ({
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="bg-forest-green-light p-6 shadow-sm">
-          <h3 className="text-gray-100 text-sm font-medium mb-2">Ingresos Totales</h3>
+          <h3 className="text-gray-100 text-base font-medium mb-2">Ingresos Totales</h3>
           <p className="text-white text-3xl font-bold">${totalIncome.toLocaleString()}</p>
         </div>
         <div className="bg-forest-green-light p-6 shadow-sm">
-          <h3 className="text-gray-100 text-sm font-medium mb-2">Gastos Totales</h3>
+          <h3 className="text-gray-100 text-base font-medium mb-2">Gastos Totales</h3>
           <p className="text-white text-3xl font-bold">${totalExpenses.toLocaleString()}</p>
         </div>
         <div className="bg-forest-green-light p-6 shadow-sm">
-          <h3 className="text-gray-100 text-sm font-medium mb-2">Ganancia</h3>
+          <h3 className="text-gray-100 text-base font-medium mb-2">Ganancia</h3>
           <p className={`text-3xl font-bold ${profit >= 0 ? 'text-white' : 'text-gray-100'}`}>
             ${profit.toLocaleString()}
           </p>
@@ -79,13 +79,13 @@ const FinanceControl: React.FC<FinanceControlProps> = ({
           <h3 className="text-white text-xl font-medium mb-4">Nueva Transacción</h3>
           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Tipo
               </label>
               <select
                 value={formData.type}
                 onChange={(e) => setFormData({ ...formData, type: e.target.value as 'income' | 'expense' })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white min-h-[44px]"
                 required
               >
                 <option value="income">Ingreso</option>
@@ -93,14 +93,14 @@ const FinanceControl: React.FC<FinanceControlProps> = ({
               </select>
             </div>
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Monto
               </label>
               <input
                 type="number"
                 value={formData.amount}
                 onChange={(e) => setFormData({ ...formData, amount: Number(e.target.value) })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white placeholder-gray-300"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white placeholder-gray-300 min-h-[44px]"
                 placeholder="0.00"
                 min="0"
                 step="0.01"
@@ -108,54 +108,54 @@ const FinanceControl: React.FC<FinanceControlProps> = ({
               />
             </div>
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Descripción
               </label>
               <input
                 type="text"
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white placeholder-gray-300"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white placeholder-gray-300 min-h-[44px]"
                 placeholder="Descripción de la transacción"
                 required
               />
             </div>
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Categoría
               </label>
               <input
                 type="text"
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white placeholder-gray-300"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white placeholder-gray-300 min-h-[44px]"
                 placeholder="Categoría"
                 required
               />
             </div>
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Fecha
               </label>
               <input
                 type="date"
                 value={formData.date}
                 onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white min-h-[44px]"
                 required
               />
             </div>
             <div className="md:col-span-2 flex gap-2">
               <button
                 type="submit"
-                className="bg-forest-green-dark text-white px-4 py-2 font-medium hover:bg-forest-green transition-colors"
+                className="bg-forest-green-dark text-white px-4 py-2 min-h-[44px] font-medium hover:bg-forest-green transition-colors"
               >
                 Guardar
               </button>
               <button
                 type="button"
                 onClick={() => setShowForm(false)}
-                className="bg-forest-green text-white px-4 py-2 font-medium hover:bg-forest-green-dark transition-colors"
+                className="bg-forest-green text-white px-4 py-2 min-h-[44px] font-medium hover:bg-forest-green-dark transition-colors"
               >
                 Cancelar
               </button>
@@ -173,34 +173,34 @@ const FinanceControl: React.FC<FinanceControlProps> = ({
           <table className="w-full">
             <thead className="bg-forest-green-dark">
               <tr>
-                <th className="px-4 py-3 text-left text-white text-sm font-medium">Fecha</th>
-                <th className="px-4 py-3 text-left text-white text-sm font-medium">Tipo</th>
-                <th className="px-4 py-3 text-left text-white text-sm font-medium">Descripción</th>
-                <th className="px-4 py-3 text-left text-white text-sm font-medium">Categoría</th>
-                <th className="px-4 py-3 text-left text-white text-sm font-medium">Monto</th>
-                <th className="px-4 py-3 text-left text-white text-sm font-medium">Acciones</th>
+                <th className="px-4 py-3 text-left text-white text-base font-medium">Fecha</th>
+                <th className="px-4 py-3 text-left text-white text-base font-medium">Tipo</th>
+                <th className="px-4 py-3 text-left text-white text-base font-medium">Descripción</th>
+                <th className="px-4 py-3 text-left text-white text-base font-medium">Categoría</th>
+                <th className="px-4 py-3 text-left text-white text-base font-medium">Monto</th>
+                <th className="px-4 py-3 text-left text-white text-base font-medium">Acciones</th>
               </tr>
             </thead>
             <tbody>
               {transactions.slice().reverse().map((transaction, index) => (
                 <tr key={transaction.id} className={index % 2 === 0 ? 'bg-forest-green-light' : 'bg-forest-green'}>
-                  <td className="px-4 py-3 text-white">{transaction.date}</td>
+                  <td className="px-4 py-3 text-white text-base">{transaction.date}</td>
                   <td className="px-4 py-3">
-                    <span className={`text-white font-medium ${
+                    <span className={`text-base font-medium ${
                       transaction.type === 'income' ? 'text-white' : 'text-gray-100'
                     }`}>
                       {transaction.type === 'income' ? 'Ingreso' : 'Gasto'}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-white">{transaction.description}</td>
-                  <td className="px-4 py-3 text-white">{transaction.category}</td>
-                  <td className="px-4 py-3 text-white font-bold">
+                  <td className="px-4 py-3 text-white text-base">{transaction.description}</td>
+                  <td className="px-4 py-3 text-white text-base">{transaction.category}</td>
+                  <td className="px-4 py-3 text-white font-bold text-base">
                     {transaction.type === 'income' ? '+' : '-'}${transaction.amount}
                   </td>
                   <td className="px-4 py-3">
                     <button
                       onClick={() => onDeleteTransaction(transaction.id)}
-                      className="text-gray-100 hover:text-white text-sm"
+                      className="text-gray-100 hover:text-white text-base min-h-[44px] px-2"
                     >
                       Eliminar
                     </button>

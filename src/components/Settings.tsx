@@ -26,7 +26,7 @@ const Settings: React.FC<SettingsProps> = ({ settings, onUpdateSettings }) => {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-white font-allura text-4xl">Configuración</h2>
+      <h2 className="text-white font-allura text-3xl md:text-4xl">Configuración</h2>
       
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Business Information */}
@@ -34,53 +34,53 @@ const Settings: React.FC<SettingsProps> = ({ settings, onUpdateSettings }) => {
           <h3 className="text-white text-xl font-medium mb-4">Información del Negocio</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Nombre del Negocio
               </label>
               <input
                 type="text"
                 value={formData.businessName}
                 onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white placeholder-gray-300"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white placeholder-gray-300 min-h-[44px]"
                 placeholder="Benjamin Castro Barbershop"
                 required
               />
             </div>
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Teléfono
               </label>
               <input
                 type="tel"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white placeholder-gray-300"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white placeholder-gray-300 min-h-[44px]"
                 placeholder="+1234567890"
                 required
               />
             </div>
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Email
               </label>
               <input
                 type="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white placeholder-gray-300"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white placeholder-gray-300 min-h-[44px]"
                 placeholder="contact@benjamincastro.com"
                 required
               />
             </div>
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Dirección
               </label>
               <input
                 type="text"
                 value={formData.address}
                 onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white placeholder-gray-300"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white placeholder-gray-300 min-h-[44px]"
                 placeholder="123 Main Street, Ciudad"
                 required
               />
@@ -95,10 +95,10 @@ const Settings: React.FC<SettingsProps> = ({ settings, onUpdateSettings }) => {
             {daysOfWeek.map(day => (
               <div key={day.key} className="flex flex-col md:flex-row md:items-center gap-4">
                 <div className="md:w-32">
-                  <span className="text-gray-100 font-medium">{day.label}</span>
+                  <span className="text-gray-100 font-medium text-base">{day.label}</span>
                 </div>
                 <div className="flex items-center gap-4">
-                  <label className="flex items-center">
+                  <label className="flex items-center min-h-[44px]">
                     <input
                       type="checkbox"
                       checked={formData.workingHours[day.key as keyof typeof formData.workingHours].closed}
@@ -112,9 +112,9 @@ const Settings: React.FC<SettingsProps> = ({ settings, onUpdateSettings }) => {
                           }
                         }
                       })}
-                      className="mr-2 bg-forest-green border-gray-300"
+                      className="mr-2 bg-forest-green border-gray-300 min-h-[20px] min-w-[20px]"
                     />
-                    <span className="text-gray-100 text-sm">Cerrado</span>
+                    <span className="text-gray-100 text-base">Cerrado</span>
                   </label>
                   {!formData.workingHours[day.key as keyof typeof formData.workingHours].closed && (
                     <div className="flex items-center gap-2">
@@ -131,9 +131,9 @@ const Settings: React.FC<SettingsProps> = ({ settings, onUpdateSettings }) => {
                             }
                           }
                         })}
-                        className="p-1 border border-forest-green bg-forest-green text-white text-sm"
+                        className="p-3 border border-forest-green bg-forest-green text-white text-base min-h-[44px]"
                       />
-                      <span className="text-gray-100">a</span>
+                      <span className="text-gray-100 text-base">a</span>
                       <input
                         type="time"
                         value={formData.workingHours[day.key as keyof typeof formData.workingHours].end}
@@ -147,7 +147,7 @@ const Settings: React.FC<SettingsProps> = ({ settings, onUpdateSettings }) => {
                             }
                           }
                         })}
-                        className="p-1 border border-forest-green bg-forest-green text-white text-sm"
+                        className="p-3 border border-forest-green bg-forest-green text-white text-base min-h-[44px]"
                       />
                     </div>
                   )}
@@ -159,7 +159,7 @@ const Settings: React.FC<SettingsProps> = ({ settings, onUpdateSettings }) => {
 
         <button
           type="submit"
-          className="bg-forest-green-dark text-white px-6 py-3 font-medium hover:bg-forest-green transition-colors"
+          className="bg-forest-green-dark text-white px-6 py-3 min-h-[44px] font-medium hover:bg-forest-green transition-colors"
         >
           Guardar Configuración
         </button>

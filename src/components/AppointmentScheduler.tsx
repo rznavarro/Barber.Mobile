@@ -61,11 +61,11 @@ const AppointmentScheduler: React.FC<AppointmentSchedulerProps> = ({
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h2 className="text-white font-allura text-4xl">Agenda y Calendario</h2>
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+        <h2 className="text-white font-allura text-3xl md:text-4xl">Agenda y Calendario</h2>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="bg-forest-green-light text-white px-4 py-2 font-medium hover:bg-forest-green transition-colors"
+          className="bg-forest-green-light text-white px-4 py-2 min-h-[44px] font-medium hover:bg-forest-green transition-colors"
         >
           {showForm ? 'Cancelar' : 'Nueva Cita'}
         </button>
@@ -76,13 +76,13 @@ const AppointmentScheduler: React.FC<AppointmentSchedulerProps> = ({
           <h3 className="text-white text-xl font-medium mb-4">Nueva Cita</h3>
           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Cliente
               </label>
               <select
                 value={formData.clientId}
                 onChange={(e) => setFormData({ ...formData, clientId: e.target.value })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white min-h-[44px]"
                 required
               >
                 <option value="">Seleccionar cliente</option>
@@ -94,51 +94,51 @@ const AppointmentScheduler: React.FC<AppointmentSchedulerProps> = ({
               </select>
             </div>
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Servicio
               </label>
               <input
                 type="text"
                 value={formData.service}
                 onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white placeholder-gray-300"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white placeholder-gray-300 min-h-[44px]"
                 placeholder="Corte de cabello, afeitado, etc."
                 required
               />
             </div>
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Fecha
               </label>
               <input
                 type="date"
                 value={formData.date}
                 onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white min-h-[44px]"
                 required
               />
             </div>
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Hora
               </label>
               <input
                 type="time"
                 value={formData.time}
                 onChange={(e) => setFormData({ ...formData, time: e.target.value })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white min-h-[44px]"
                 required
               />
             </div>
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Precio
               </label>
               <input
                 type="number"
                 value={formData.price}
                 onChange={(e) => setFormData({ ...formData, price: Number(e.target.value) })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white placeholder-gray-300"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white placeholder-gray-300 min-h-[44px]"
                 placeholder="0.00"
                 min="0"
                 step="0.01"
@@ -146,13 +146,13 @@ const AppointmentScheduler: React.FC<AppointmentSchedulerProps> = ({
               />
             </div>
             <div>
-              <label className="block text-gray-100 text-sm font-medium mb-1">
+              <label className="block text-gray-100 text-base font-medium mb-1">
                 Notas
               </label>
               <textarea
                 value={formData.notes}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                className="w-full p-2 border border-forest-green bg-forest-green text-white placeholder-gray-300"
+                className="w-full p-3 border border-forest-green bg-forest-green text-white placeholder-gray-300"
                 placeholder="Notas adicionales..."
                 rows={3}
               />
@@ -160,14 +160,14 @@ const AppointmentScheduler: React.FC<AppointmentSchedulerProps> = ({
             <div className="md:col-span-2 flex gap-2">
               <button
                 type="submit"
-                className="bg-forest-green-dark text-white px-4 py-2 font-medium hover:bg-forest-green transition-colors"
+                className="bg-forest-green-dark text-white px-4 py-2 min-h-[44px] font-medium hover:bg-forest-green transition-colors"
               >
                 Guardar
               </button>
               <button
                 type="button"
                 onClick={() => setShowForm(false)}
-                className="bg-forest-green text-white px-4 py-2 font-medium hover:bg-forest-green-dark transition-colors"
+                className="bg-forest-green text-white px-4 py-2 min-h-[44px] font-medium hover:bg-forest-green-dark transition-colors"
               >
                 Cancelar
               </button>
@@ -185,18 +185,18 @@ const AppointmentScheduler: React.FC<AppointmentSchedulerProps> = ({
           <div className="space-y-3">
             {todayAppointments.map(appointment => (
               <div key={appointment.id} className="border border-forest-green p-4 bg-forest-green">
-                <div className="flex justify-between items-start">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
                   <div>
                     <h4 className="text-white font-medium">{appointment.clientName}</h4>
                     <p className="text-gray-100">{appointment.service}</p>
-                    <p className="text-gray-100 text-sm">{appointment.time}</p>
+                    <p className="text-gray-100 text-base">{appointment.time}</p>
                     <p className="text-white font-bold">${appointment.price}</p>
                   </div>
                   <div className="flex gap-2">
                     <select
                       value={appointment.status}
                       onChange={(e) => updateStatus(appointment.id, e.target.value as any)}
-                      className="px-2 py-1 text-xs bg-forest-green-dark text-white border border-gray-300"
+                      className="px-3 py-2 text-base bg-forest-green-dark text-white border border-gray-300 min-h-[44px]"
                     >
                       <option value="scheduled">Programada</option>
                       <option value="completed">Completada</option>
@@ -219,25 +219,25 @@ const AppointmentScheduler: React.FC<AppointmentSchedulerProps> = ({
           <table className="w-full">
             <thead className="bg-forest-green-dark">
               <tr>
-                <th className="px-4 py-3 text-left text-white text-sm font-medium">Cliente</th>
-                <th className="px-4 py-3 text-left text-white text-sm font-medium">Servicio</th>
-                <th className="px-4 py-3 text-left text-white text-sm font-medium">Fecha</th>
-                <th className="px-4 py-3 text-left text-white text-sm font-medium">Hora</th>
-                <th className="px-4 py-3 text-left text-white text-sm font-medium">Precio</th>
-                <th className="px-4 py-3 text-left text-white text-sm font-medium">Estado</th>
-                <th className="px-4 py-3 text-left text-white text-sm font-medium">Acciones</th>
+                <th className="px-4 py-3 text-left text-white text-base font-medium">Cliente</th>
+                <th className="px-4 py-3 text-left text-white text-base font-medium">Servicio</th>
+                <th className="px-4 py-3 text-left text-white text-base font-medium">Fecha</th>
+                <th className="px-4 py-3 text-left text-white text-base font-medium">Hora</th>
+                <th className="px-4 py-3 text-left text-white text-base font-medium">Precio</th>
+                <th className="px-4 py-3 text-left text-white text-base font-medium">Estado</th>
+                <th className="px-4 py-3 text-left text-white text-base font-medium">Acciones</th>
               </tr>
             </thead>
             <tbody>
               {appointments.slice().reverse().map((appointment, index) => (
                 <tr key={appointment.id} className={index % 2 === 0 ? 'bg-forest-green-light' : 'bg-forest-green'}>
-                  <td className="px-4 py-3 text-white">{appointment.clientName}</td>
-                  <td className="px-4 py-3 text-white">{appointment.service}</td>
-                  <td className="px-4 py-3 text-white">{appointment.date}</td>
-                  <td className="px-4 py-3 text-white">{appointment.time}</td>
-                  <td className="px-4 py-3 text-white font-bold">${appointment.price}</td>
+                  <td className="px-4 py-3 text-white text-base">{appointment.clientName}</td>
+                  <td className="px-4 py-3 text-white text-base">{appointment.service}</td>
+                  <td className="px-4 py-3 text-white text-base">{appointment.date}</td>
+                  <td className="px-4 py-3 text-white text-base">{appointment.time}</td>
+                  <td className="px-4 py-3 text-white font-bold text-base">${appointment.price}</td>
                   <td className="px-4 py-3">
-                    <span className={`text-xs px-2 py-1 font-medium ${
+                    <span className={`text-base px-2 py-1 font-medium min-h-[44px] flex items-center ${
                       appointment.status === 'completed' ? 'bg-forest-green-dark text-white' :
                       appointment.status === 'cancelled' ? 'bg-forest-green text-white' :
                       'bg-forest-green-light text-white'
@@ -249,7 +249,7 @@ const AppointmentScheduler: React.FC<AppointmentSchedulerProps> = ({
                   <td className="px-4 py-3">
                     <button
                       onClick={() => onDeleteAppointment(appointment.id)}
-                      className="text-gray-100 hover:text-white text-sm"
+                      className="text-gray-100 hover:text-white text-base min-h-[44px] px-2"
                     >
                       Eliminar
                     </button>

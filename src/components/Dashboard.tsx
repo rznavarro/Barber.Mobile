@@ -42,7 +42,7 @@ const Dashboard: React.FC<DashboardProps> = ({ clients, transactions, appointmen
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {metrics.map((metric, index) => (
           <div key={index} className="bg-forest-green-light p-6 shadow-sm">
-            <h3 className="text-gray-100 text-sm font-medium mb-2">
+            <h3 className="text-gray-100 text-base font-medium mb-2">
               {metric.label}
             </h3>
             <p className="text-white text-3xl font-bold">
@@ -59,10 +59,10 @@ const Dashboard: React.FC<DashboardProps> = ({ clients, transactions, appointmen
         </h3>
         <div className="space-y-3">
           {transactions.slice(-5).reverse().map((transaction) => (
-            <div key={transaction.id} className="flex justify-between items-center py-2 border-b border-forest-green">
-              <div>
+            <div key={transaction.id} className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-2 border-b border-forest-green">
+              <div className="mb-1 sm:mb-0">
                 <p className="text-white font-medium">{transaction.description}</p>
-                <p className="text-gray-100 text-sm">{transaction.date}</p>
+                <p className="text-gray-100 text-base">{transaction.date}</p>
               </div>
               <p className={`text-white font-bold ${
                 transaction.type === 'income' ? 'text-white' : 'text-gray-100'
